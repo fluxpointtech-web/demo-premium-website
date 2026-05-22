@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RK KABIR MOBILE - Ahmedabad's Trusted Mobile Repair Experts. Premium mobile repair services including screen replacement, battery replacement, water damage repair and accessories." />
+  <meta name="keywords" content="Mobile Repair Ahmedabad, RK KABIR MOBILE, Screen Replacement, Battery Replacement, Mobile Accessories" />
+  <meta name="author" content="RK KABIR MOBILE" />
+
+  <title>RK KABIR MOBILE | Premium Mobile Repair Service</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#050816;
+      --secondary:#0f172a;
+      --card:rgba(255,255,255,0.08);
+      --cyan:#00e5ff;
+      --blue:#2563eb;
+      --white:#ffffff;
+      --gray:#cbd5e1;
+      --shadow:0 10px 35px rgba(0,229,255,0.25);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--white);
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:var(--cyan);
+      border-radius:20px;
+    }
+
+    /* LOADER */
+
+    #loader{
+      position:fixed;
+      width:100%;
+      height:100vh;
+      background:#000814;
+      z-index:99999;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+    }
+
+    .loader-ring{
+      width:90px;
+      height:90px;
+      border:5px solid rgba(255,255,255,0.1);
+      border-top:5px solid var(--cyan);
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+      box-shadow:0 0 25px var(--cyan);
+    }
+
+    #loader h2{
+      margin-top:20px;
+      color:var(--cyan);
+      letter-spacing:2px;
+      font-size:18px;
+    }
+
+    @keyframes spin{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    /* BACKGROUND GLOW */
+
+    .bg-glow{
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:rgba(0,229,255,0.15);
+      filter:blur(120px);
+      z-index:-1;
+      animation:float 6s infinite alternate;
+    }
+
+    .glow1{
+      top:-100px;
+      left:-100px;
+    }
+
+    .glow2{
+      right:-100px;
+      bottom:-100px;
+      background:rgba(37,99,235,0.15);
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(0px);
+      }
+      to{
+        transform:translateY(50px);
+      }
+    }
+
+    /* NAVBAR */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(14px);
+      background:rgba(0,0,0,0.4);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar{
+      max-width:1200px;
+      margin:auto;
+      padding:18px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      color:var(--white);
+    }
+
+    .logo span{
+      color:var(--cyan);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--white);
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a:hover{
+      color:var(--cyan);
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      left:0;
+      bottom:-6px;
+      background:var(--cyan);
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .menu-btn{
+      display:none;
+      font-size:28px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      padding:120px 20px;
+      overflow:hidden;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content{
+      max-width:950px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero h1{
+      font-size:68px;
+      line-height:1.1;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .hero h1 span{
+      color:var(--cyan);
+      text-shadow:0 0 20px var(--cyan);
+    }
+
+    .hero p{
+      color:var(--gray);
+      font-size:20px;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 34px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:none;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:linear-gradient(45deg,var(--cyan),var(--blue));
+      color:#000;
+      box-shadow:var(--shadow);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px) scale(1.03);
+    }
+
+    .btn-outline{
+      border:1px solid var(--cyan);
+      color:var(--white);
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,0.05);
+    }
+
+    .btn-outline:hover{
+      background:var(--cyan);
+      color:#000;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:100px 20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:var(--gray);
+      max-width:700px;
+      margin:auto;
+    }
+
+    /* GLASS CARD */
+
+    .glass-card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      border-radius:25px;
+      transition:0.4s;
+      box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .glass-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(0,229,255,0.2);
+    }
+
+    /* STATS */
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .stat-box{
+      padding:40px;
+      text-align:center;
+    }
+
+    .stat-box h3{
+      font-size:48px;
+      color:var(--cyan);
+      margin-bottom:10px;
+    }
+
+    .stat-box p{
+      color:var(--gray);
+    }
+
+    /* SERVICES */
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      padding:35px;
+    }
+
+    .service-card i{
+      font-size:45px;
+      color:var(--cyan);
+      margin-bottom:20px;
+    }
+
+    .service-card h3{
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .service-card p{
+      color:var(--gray);
+      line-height:1.7;
+    }
+
+    /* ABOUT */
+
+    .about-wrapper{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-img img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:var(--shadow);
+    }
+
+    .about-content h3{
+      font-size:38px;
+      margin-bottom:20px;
+    }
+
+    .about-content p{
+      color:var(--gray);
+      line-height:1.9;
+      margin-bottom:18px;
+    }
+
+    /* WHY US */
+
+    .why-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .why-card{
+      padding:35px;
+      text-align:center;
+    }
+
+    .why-card i{
+      font-size:42px;
+      color:var(--cyan);
+      margin-bottom:20px;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    .testimonial-card{
+      padding:35px;
+    }
+
+    .testimonial-card p{
+      color:var(--gray);
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .testimonial-card h4{
+      color:var(--cyan);
+    }
+
+    /* FAQ */
+
+    .faq{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .faq-item{
+      margin-bottom:20px;
+      overflow:hidden;
+    }
+
+    .faq-question{
+      width:100%;
+      padding:22px;
+      background:rgba(255,255,255,0.05);
+      border:none;
+      color:#fff;
+      text-align:left;
+      font-size:18px;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .faq-answer{
+      padding:0 22px;
+      max-height:0;
+      overflow:hidden;
+      transition:0.4s;
+      background:rgba(255,255,255,0.03);
+      color:var(--gray);
+      line-height:1.8;
+    }
+
+    .faq-item.active .faq-answer{
+      padding:22px;
+      max-height:200px;
+    }
+
+    /* CONTACT */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .contact-card{
+      padding:35px;
+    }
+
+    .contact-card i{
+      font-size:35px;
+      color:var(--cyan);
+      margin-bottom:15px;
+    }
+
+    .map iframe{
+      width:100%;
+      height:350px;
+      border:none;
+      border-radius:25px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#020617;
+      padding:50px 20px 25px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-content{
+      max-width:1200px;
+      margin:auto;
+      text-align:center;
+    }
+
+    .footer-content h2{
+      margin-bottom:15px;
+    }
+
+    .footer-content p{
+      color:var(--gray);
+      margin-bottom:20px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin-bottom:25px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--white);
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:var(--cyan);
+      color:#000;
+      transform:translateY(-5px);
+    }
+
+    .copyright{
+      color:#94a3b8;
+      font-size:14px;
+    }
+
+    /* FLOAT BUTTONS */
+
+    .float-buttons{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      z-index:999;
+    }
+
+    .float-buttons a{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:24px;
+      text-decoration:none;
+      box-shadow:0 8px 20px rgba(0,0,0,0.4);
+      transition:0.3s;
+    }
+
+    .whatsapp{
+      background:#25D366;
+    }
+
+    .call{
+      background:linear-gradient(45deg,var(--cyan),var(--blue));
+    }
+
+    .float-buttons a:hover{
+      transform:scale(1.1);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+
+      .hero h1{
+        font-size:50px;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:#08111f;
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero h1{
+        font-size:38px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .section-title h2{
+        font-size:32px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <h2>RK KABIR MOBILE</h2>
+  </div>
+
+  <!-- BACKGROUND GLOWS -->
+
+  <div class="bg-glow glow1"></div>
+  <div class="bg-glow glow2"></div>
+
+  <!-- NAVBAR -->
+
+  <header>
+    <div class="navbar">
+
+      <div class="logo">
+        RK <span>KABIR</span> MOBILE
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="menu-btn" id="menuBtn">
+        <i class="fas fa-bars"></i>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>
+        Ahmedabad's Trusted <span>Mobile Repair Experts</span>
+      </h1>
+
+      <p>
+        Premium smartphone repairs with advanced technology, expert technicians, and lightning-fast service. Experience luxury-level mobile repair solutions with RK KABIR MOBILE.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#contact" class="btn btn-primary">
+          <i class="fas fa-tools"></i>
+          Book Repair
+        </a>
+
+        <a href="tel:7874365925" class="btn btn-outline">
+          <i class="fas fa-phone"></i>
+          Call Now
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="stats">
+
+        <div class="glass-card stat-box">
+          <h3>5000+</h3>
+          <p>Devices Repaired</p>
+        </div>
+
+        <div class="glass-card stat-box">
+          <h3>4.9?</h3>
+          <p>Customer Rating</p>
+        </div>
+
+        <div class="glass-card stat-box">
+          <h3>30 Min</h3>
+          <p>Fast Service</p>
+        </div>
+
+        <div class="glass-card stat-box">
+          <h3>100%</h3>
+          <p>Trusted Solutions</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>About Us</h2>
+        <p>
+          RK KABIR MOBILE delivers world-class mobile repair solutions with premium customer experience and cutting-edge repair technology.
+        </p>
+      </div>
+
+      <div class="about-wrapper">
+
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1974&auto=format&fit=crop" alt="Mobile Repair">
+        </div>
+
+        <div class="about-content">
+
+          <h3>Luxury-Level Mobile Repair Experience</h3>
+
+          <p>
+            We specialize in high-quality smartphone repairs and premium mobile accessories for all major brands. Our professional technicians ensure every device receives expert-level attention and precision.
+          </p>
+
+          <p>
+            From screen replacement to software optimization, we combine modern technology with fast turnaround times to provide Ahmedabad customers with reliable and affordable solutions.
+          </p>
+
+          <a href="tel:7874365925" class="btn btn-primary">
+            <i class="fas fa-phone-volume"></i>
+            Contact Expert
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Premium Services</h2>
+        <p>
+          Professional repair services designed to restore your device performance with precision and care.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="glass-card service-card">
+          <i class="fas fa-mobile-screen"></i>
+          <h3>Screen Replacement</h3>
+          <p>High-quality display replacement with premium glass and smooth touch responsiveness.</p>
+        </div>
+
+        <div class="glass-card service-card">
+          <i class="fas fa-battery-full"></i>
+          <h3>Battery Replacement</h3>
+          <p>Boost your device performance with long-lasting battery replacement solutions.</p>
+        </div>
+
+        <div class="glass-card service-card">
+          <i class="fas fa-water"></i>
+          <h3>Water Damage Repair</h3>
+          <p>Advanced diagnostics and recovery for water-damaged smartphones and devices.</p>
+        </div>
+
+        <div class="glass-card service-card">
+          <i class="fas fa-microchip"></i>
+          <h3>Software Fix</h3>
+          <p>Fast software troubleshooting, unlocking, updates, and optimization services.</p>
+        </div>
+
+        <div class="glass-card service-card">
+          <i class="fas fa-camera"></i>
+          <h3>Camera Repair</h3>
+          <p>Professional front and rear camera repairs with crystal-clear performance.</p>
+        </div>
+
+        <div class="glass-card service-card">
+          <i class="fas fa-plug-circle-bolt"></i>
+          <h3>Charging Port Repair</h3>
+          <p>Reliable charging port replacement and connectivity issue solutions.</p>
+        </div>
+
+        <div class="glass-card service-card">
+          <i class="fas fa-headphones"></i>
+          <h3>Mobile Accessories</h3>
+          <p>Premium-quality accessories including chargers, cases, earphones, and more.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WHY CHOOSE US -->
+
+  <section id="why">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Why Choose RK KABIR MOBILE?</h2>
+        <p>
+          We combine premium service quality with customer trust and modern repair technology.
+        </p>
+      </div>
+
+      <div class="why-grid">
+
+        <div class="glass-card why-card">
+          <i class="fas fa-user-shield"></i>
+          <h3>Trusted Experts</h3>
+          <p>Experienced technicians delivering professional-grade repair solutions.</p>
+        </div>
+
+        <div class="glass-card why-card">
+          <i class="fas fa-bolt"></i>
+          <h3>Fast Repairs</h3>
+          <p>Quick turnaround time with same-day repair availability for many devices.</p>
+        </div>
+
+        <div class="glass-card why-card">
+          <i class="fas fa-gem"></i>
+          <h3>Premium Quality</h3>
+          <p>Only high-quality components and modern repair tools are used.</p>
+        </div>
+
+        <div class="glass-card why-card">
+          <i class="fas fa-headset"></i>
+          <h3>Customer Support</h3>
+          <p>Friendly support and transparent communication throughout every repair.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIALS -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Customer Testimonials</h2>
+        <p>
+          Trusted by customers across Ahmedabad for premium repair service and reliability.
+        </p>
+      </div>
+
+      <div class="testimonial-grid">
+
+        <div class="glass-card testimonial-card">
+          <p>
+            “Amazing service quality. My iPhone screen was replaced within 30 minutes and looks brand new. Highly recommended.”
+          </p>
+          <h4>— Rahul Mehta</h4>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <p>
+            “Professional technicians and premium customer experience. Best mobile repair shop in Ahmedabad.”
+          </p>
+          <h4>— Priya Shah</h4>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <p>
+            “Very fast service with genuine parts. My charging issue was fixed perfectly.”
+          </p>
+          <h4>— Amit Patel</h4>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAQ -->
+
+  <section id="faq">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq">
+
+        <div class="glass-card faq-item">
+          <button class="faq-question">
+            How long does screen replacement take?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            Most screen replacements are completed within 30 to 60 minutes depending on the device model.
+          </div>
+        </div>
+
+        <div class="glass-card faq-item">
+          <button class="faq-question">
+            Do you repair all mobile brands?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            Yes, we repair major smartphone brands including iPhone, Samsung, Xiaomi, Vivo, Oppo, Realme and more.
+          </div>
+        </div>
+
+        <div class="glass-card faq-item">
+          <button class="faq-question">
+            Do you provide genuine spare parts?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            We use premium quality spare parts to ensure long-lasting performance and reliability.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>
+          Reach out today for premium smartphone repair solutions in Ahmedabad.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="glass-card contact-card">
+
+          <i class="fas fa-location-dot"></i>
+          <h3>Location</h3>
+          <p>Ahmedabad, Gujarat</p>
+
+          <br>
+
+          <i class="fas fa-phone"></i>
+          <h3>Call Us</h3>
+          <p>78743 65925</p>
+
+          <br>
+
+          <i class="fas fa-clock"></i>
+          <h3>Working Hours</h3>
+          <p>Open Daily • Fast Service Available</p>
+
+        </div>
+
+        <div class="map">
+          <iframe 
+            src="https://maps.google.com/maps?q=Ahmedabad%20Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <h2>RK KABIR MOBILE</h2>
+
+      <p>
+        Premium Mobile Repair & Accessories Service in Ahmedabad
+      </p>
+
+      <div class="socials">
+
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+        <a href="#"><i class="fab fa-instagram"></i></a>
+
+        <a href="https://wa.me/917874365925"><i class="fab fa-whatsapp"></i></a>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 RK KABIR MOBILE. All Rights Reserved.
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+
+  <div class="float-buttons">
+
+    <a href="https://wa.me/917874365925" class="whatsapp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="tel:7874365925" class="call">
+      <i class="fas fa-phone"></i>
+    </a>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // LOADER
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+      }, 1800);
+    });
+
+    // MOBILE MENU
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // FAQ
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+      const question = item.querySelector(".faq-question");
+
+      question.addEventListener("click", () => {
+
+        faqItems.forEach(faq => {
+          if(faq !== item){
+            faq.classList.remove("active");
+          }
+        });
+
+        item.classList.toggle("active");
+      });
+    });
+
+    // SCROLL ANIMATION
+
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    },{threshold:0.1});
+
+    document.querySelectorAll(".glass-card, .section-title, .about-content, .about-img").forEach((el)=>{
+      el.style.opacity = "0";
+      el.style.transform = "translateY(40px)";
+      el.style.transition = "all 1s ease";
+      observer.observe(el);
+    });
+
+  </script>
+
+</body>
+</html>
